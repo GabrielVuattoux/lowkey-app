@@ -31,7 +31,9 @@ I'm building it alone, from design to backend. It is in a private beta on TestFl
 - **Recovery without an account.** A 12-word code restores your identity, friends and groups on a
   new phone. There is no email, no phone number and no password.
 - **Safety tools.** You can block someone, mute a conversation, let an organizer hide a message, and
-  report abuse with a proof that the author really wrote it (in testing, not yet in the beta).
+  report abuse with a proof that the author really wrote it. Lowkey's reviewer can remove a public
+  event, refuse an organizer, send a sealed warning only its recipient can open, or ban a key
+  through a signed list that every app checks.
 
 ## How it protects you
 
@@ -52,12 +54,12 @@ server. No home-made primitives.
 
 **Honest limits.** The server still sees IP addresses and request timing, which could link groups
 used by the same phone. Searching for events reveals a coarse area. Notifications are designed but
-not built yet. An independent security review is planned before any public launch.
+not built yet. Each release goes through an internal security review (the latest on 2 December
+2026: dependencies, forged requests, the review tool); an independent review is planned before any
+public launch.
 
 ## What's next
 
-- **Moderation, part 3:** a review tool, removing reported public events, refusing reported
-  organizers.
 - **An anonymous channel:** an Oblivious HTTP relay run by a third party, so the server no longer
   sees IP addresses.
 - **Searching without saying where:** choosing a place instead of your position, then one download
@@ -71,7 +73,7 @@ not built yet. An independent security review is planned before any public launc
 | iPhone app | React Native, Expo (SDK 57), TypeScript, expo-router, react-native-libsodium, SQLCipher |
 | Server | Spring Boot 4, Java 17, PostgreSQL |
 | Hosting | Microsoft Azure, Switzerland North (Container Apps, PostgreSQL, Blob Storage) |
-| Quality | 230+ automated tests on the app, integration tests on the server, shared crypto test vectors |
+| Quality | 240+ automated tests on the app, 260+ on the server, shared crypto test vectors |
 
 lowkey started from *Spontaneo*, a group project in the Software Engineering Lab at the University
 of Zurich, and has since been rebuilt around end-to-end encryption.
